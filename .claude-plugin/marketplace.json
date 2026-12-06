@@ -26,6 +26,16 @@
         "sha": "468c9b49df2a26af2bc9048f08aa223fd99a503f"
       },
       "description": "Use the Logic Fabric CLI (flowon-dynamics) and the Flowon PowerShell module from Claude Code, Codex and GitHub Copilot: export and import Logic Fabric projects, solutions, security and reference data, data mappings, solution patches, Logic APIs, tests and deployment pipelines, for Logic Fabric for Dataverse and Logic Fabric for Dynamics 365 On-Premises."
+    },
+    {
+      "name": "logic-fabric",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/flowon-official/logic-fabric-plugin.git",
+        "ref": "v0.1.0",
+        "sha": "b901f3ad22bb2dc8e55e07f51865eb4db1a83e63"
+      },
+      "description": "Build Logic Fabric modules like software: request, spec, approved build plan, build with tests, review and acceptance, through your Logic Fabric Server's authoring MCP server. Also documents a module as built."
     }
   ]
 }
