@@ -32,8 +32,8 @@
       "source": {
         "source": "url",
         "url": "https://github.com/flowon-official/logic-fabric-plugin.git",
-        "ref": "v0.1.0",
-        "sha": "b901f3ad22bb2dc8e55e07f51865eb4db1a83e63"
+        "ref": "v0.2.0",
+        "sha": "3d72c8cec01cfd220b24a3988a5246e940c7d1d6"
       },
       "description": "Build Logic Fabric modules like software: request, spec, approved build plan, build with tests, review and acceptance, through your Logic Fabric Server's authoring MCP server. Also documents a module as built."
     }
