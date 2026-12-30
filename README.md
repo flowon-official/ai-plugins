@@ -8,7 +8,7 @@ Each plugin lives in a repository of its own:
 |---|---|---|
 | [Logic Fabric](https://github.com/flowon-official/logic-fabric-plugin) (`logic-fabric`) | Logic Fabric | Builds logic modules like software: request, spec, approved build plan, build with tests, review and acceptance, through your Logic Fabric Server's authoring server. The Server keeps each change, and you approve it in the Console. Also documents a module as built. |
 | [Logic Fabric for Dataverse](https://github.com/flowon-official/logic-fabric-dataverse-plugin) (`logic-fabric-dataverse`) | Logic Fabric for Dataverse | Builds solutions like software: request, spec, approved build plan, build with tests, review and acceptance, through your organization's Logic Foundry server. Also documents, governs, analyzes and security-reviews existing projects. |
-| [Logic Fabric CLI](https://github.com/flowon-official/flowon-dynamics-plugin) (`flowon-dynamics`) | Logic Fabric for Dataverse and Logic Fabric for Dynamics 365 On-Premises | Uses the Logic Fabric CLI and the Flowon PowerShell module: export and import projects, solutions, security and data, mappings, patches, Logic APIs, tests and deployment pipelines. |
+| [Logic Fabric Dataverse CLI](https://github.com/flowon-official/logic-fabric-dataverse-cli) (`logic-fabric-dataverse-cli`) | Logic Fabric for Dataverse and Logic Fabric for Dynamics 365 On-Premises | Uses the `flowon-dynamics` command-line tool and the Flowon PowerShell module: export and import projects, solutions, security and data, mappings, patches, Logic APIs, tests and deployment pipelines. |
 
 ## Install
 
@@ -20,7 +20,7 @@ Claude Code:
 claude plugin marketplace add flowon-official/ai-plugins
 claude plugin install logic-fabric@flowon
 claude plugin install logic-fabric-dataverse@flowon
-claude plugin install flowon-dynamics@flowon
+claude plugin install logic-fabric-dataverse-cli@flowon
 ```
 
 GitHub Copilot CLI (Visual Studio Code uses the plugins the CLI installed):
@@ -29,7 +29,7 @@ GitHub Copilot CLI (Visual Studio Code uses the plugins the CLI installed):
 copilot plugin marketplace add flowon-official/ai-plugins
 copilot plugin install logic-fabric@flowon
 copilot plugin install logic-fabric-dataverse@flowon
-copilot plugin install flowon-dynamics@flowon
+copilot plugin install logic-fabric-dataverse-cli@flowon
 ```
 
 Codex:
@@ -38,7 +38,7 @@ Codex:
 codex plugin marketplace add flowon-official/ai-plugins
 codex plugin add logic-fabric@flowon
 codex plugin add logic-fabric-dataverse@flowon
-codex plugin add flowon-dynamics@flowon
+codex plugin add logic-fabric-dataverse-cli@flowon
 ```
 
 Then follow each plugin's README. What each one needs:
@@ -49,7 +49,8 @@ Then follow each plugin's README. What each one needs:
   work on is created in the Console.
 - **Logic Fabric for Dataverse**: the address of your Logic Foundry server. Claude Code asks for it; in Codex and
   Copilot, the plugin's `setup` skill connects it. Your administrator sets up sign-in once for your organization.
-- **Logic Fabric CLI**: the .NET 10 SDK and the CLI (`dotnet tool install --global Flowon.Xrm.Tools.CommandLine`),
+- **Logic Fabric Dataverse CLI**: the .NET 10 SDK and the `flowon-dynamics` command-line tool
+  (`dotnet tool install --global Flowon.Xrm.Tools.CommandLine`),
   and a connection string for each environment in an environment variable.
 
 To update, refresh the marketplace - `claude plugin marketplace update flowon`, `copilot plugin marketplace update
@@ -92,14 +93,16 @@ here, and the table and install commands above get a line for it. Its author goe
 
 - Plain `logic-fabric` is the Logic Fabric flagship's plugin. A plugin for another offering carries its qualifier:
   `logic-fabric-dataverse`, and `logic-fabric-dynamics-onpremises` if Dynamics 365 On-Premises gets one.
-- A plugin for a tool is named after the tool's command: `flowon-dynamics`.
+- A plugin for an offering's command-line tool is the offering's name and `-cli`: `logic-fabric-dataverse-cli`, which
+  uses the `flowon-dynamics` command-line tool.
 - Every offering's plugin uses the same commands (`start`, `spec`, `plan`, `build`, `review`, `accept`, ...); the
   plugin name in front of them tells the offering apart.
 - Where a plugin keeps a workspace in a customer's repository, it is the shared `logic-fabric/` folder, whose
   `workspace.yaml` names the workspace's `offering`; each plugin works only in a workspace for its own (Logic Fabric
   for Dataverse). The Logic Fabric plugin keeps its changes on the Logic Fabric Server, and in the repository only
   the module it works on (`.logic-fabric.json`).
-- A plugin's repository is named `<plugin>-plugin`.
+- A plugin's repository is named `<plugin>-plugin`; the CLI plugin's has the plugin's own name,
+  `logic-fabric-dataverse-cli`.
 
 ### History
 
