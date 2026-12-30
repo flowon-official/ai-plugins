@@ -74,7 +74,7 @@ requests a release owner approves, and the Verify check confirms each tag is on 
 and version. Reverting a pull request rolls its release back.
 
 Plugins don't release from here. A plugin repository's own release workflow tags a new version and opens the pull
-request that moves its entry; [plugin-tools](https://github.com/flowon-official/plugin-tools) has those workflows, the
+request that moves its entry; [ai-plugin-tools](https://github.com/flowon-official/ai-plugin-tools) has those workflows, the
 generator for the Codex and Copilot packages, and the checks. Merge a release's pull request only once what the
 plugin needs is live: a Logic Fabric plugin that relies on a newer Logic Fabric Server waits for that Server's
 release.
@@ -86,7 +86,7 @@ catalog.
 ### Adding a plugin
 
 A plugin, from Flowon or another vendor, lives in a repository of its own with the plugin at its root, written for
-Claude Code with its Codex and Copilot packages built by plugin-tools. Its first release's pull request adds its entry
+Claude Code with its Codex and Copilot packages built by ai-plugin-tools. Its first release's pull request adds its entry
 here, and the table and install commands above get a line for it. Its author goes in its `plugin.json`.
 
 ### Naming

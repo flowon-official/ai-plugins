@@ -9,4 +9,4 @@ on:
 
 jobs:
   verify:
-    uses: flowon-official/plugin-tools/.github/workflows/catalog-verify.yml@v1
+    uses: flowon-official/ai-plugin-tools/.github/workflows/catalog-verify.yml@v1
